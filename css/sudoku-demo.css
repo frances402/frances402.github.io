@@ -19,6 +19,20 @@
   transform: translateY(-2px);
 }
 
+.project-demo-button:disabled {
+  box-shadow: none;
+  cursor: wait;
+  opacity: .7;
+  transform: none;
+}
+
+.project__copy > .project-demo-status {
+  font-size: .8rem;
+  margin: 12px 0 0;
+  min-height: 1.3em;
+  opacity: .7;
+}
+
 .sudoku-dialog {
   background: transparent;
   border: 0;

@@ -58,6 +58,33 @@ sudokuDialog.addEventListener("close", () => {
   window.requestAnimationFrame(() => window.scrollTo(0, portfolioScrollPosition));
 });
 
+// City Pulse: the demo only runs with a short-lived pass, which its API gives to this site alone.
+const CITY_PULSE_API = "https://city-pulse-api.onrender.com/api";
+const CITY_PULSE_APP = "https://frances402.github.io/citypulse/";
+const cityPulseButton = document.querySelector("[data-open-citypulse]");
+const cityPulseStatus = document.querySelector("[data-citypulse-status]");
+
+cityPulseButton.addEventListener("click", async () => {
+  cityPulseButton.disabled = true;
+  cityPulseStatus.textContent =
+    "Starting the demo. The server may take up to a minute to wake up…";
+
+  try {
+    const response = await fetch(`${CITY_PULSE_API}/demo/pass`, { method: "POST" });
+    const body = await response.json();
+    if (body.status !== "SUCCESS") throw new Error("No demo pass");
+    window.location.href = `${CITY_PULSE_APP}#pass=${encodeURIComponent(body.data.pass)}`;
+  } catch {
+    cityPulseButton.disabled = false;
+    cityPulseStatus.textContent = "The demo couldn’t start. Please try again in a moment.";
+  }
+});
+
+// Coming back from the demo with the Back button restores this page as it was left.
+window.addEventListener("pageshow", () => {
+  cityPulseButton.disabled = false;
+  cityPulseStatus.textContent = "";
+});
 
 if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
   root.dataset.theme = "dark";

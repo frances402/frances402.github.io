@@ -376,18 +376,11 @@ html[data-theme="dark"] .theme-toggle__moon {
   gap: 0.5rem;
 }
 
-.tags span,
-.project__pending {
+.tags span {
   border: 1px solid rgba(17, 18, 15, 0.14);
   border-radius: 999px;
   font-size: 0.76rem;
   padding: 0.4375rem 0.6875rem;
-}
-
-.project__pending {
-  align-self: flex-start;
-  color: #71756e;
-  margin-top: 1.75rem;
 }
 
 .project__art {
