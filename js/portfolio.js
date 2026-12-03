@@ -60,7 +60,7 @@ sudokuDialog.addEventListener("close", () => {
 
 // City Pulse: the demo only runs with a short-lived pass, which its API gives to this site alone.
 const CITY_PULSE_API = "https://city-pulse-api.onrender.com/api";
-const CITY_PULSE_APP = "https://frances402.github.io/citypulse/";
+const CITY_PULSE_APP = "https://citypulse.onrender.com/";
 const cityPulseButton = document.querySelector("[data-open-citypulse]");
 const cityPulseStatus = document.querySelector("[data-citypulse-status]");
 
